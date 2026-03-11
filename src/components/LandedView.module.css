@@ -1,0 +1,128 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(1, 1, 8, 0.95);
+  backdrop-filter: blur(40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.exitBtn {
+  position: fixed;
+  top: 28px; left: 32px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  transition: color 0.2s, border-color 0.2s;
+}
+.exitBtn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+.label {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.albumName {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(32px, 6vw, 58px);
+  letter-spacing: -0.03em;
+  color: #fff;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.artistName {
+  font-size: 13px;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}
+
+.cover {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 60px rgba(29,185,84,0.2);
+}
+
+.tracklist {
+  width: 100%;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 16px;
+}
+
+.tracklistTitle {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 12px;
+}
+
+.trackBtn {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background: none;
+  color: inherit;
+  text-align: left;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: background 0.15s;
+  border-radius: 1px;
+}
+.trackBtn:hover { background: rgba(255,255,255,0.04); }
+.trackBtn:hover .tPlay { opacity: 1; }
+
+.tNum   { font-size: 9px; color: var(--text-faint); }
+.tName  { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tPlay  { font-size: 9px; color: var(--green); opacity: 0; letter-spacing: 0.1em; transition: opacity 0.15s; }
+
+.emptyMsg {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-faint);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 28px 40px;
+}
